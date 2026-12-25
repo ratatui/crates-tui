@@ -1,4 +1,5 @@
 use itertools::Itertools;
+use jiff::Timestamp;
 use ratatui::{prelude::*, widgets::*};
 
 use crate::config;
@@ -36,21 +37,22 @@ impl CrateInfoTableWidget {
     }
 }
 
+/// Formats Unix seconds as a UTC date and time.
+///
+/// `crates_io_api` returns `chrono` types, so callers pass the seconds rather than the date itself.
+fn format_timestamp(seconds: i64) -> String {
+    Timestamp::from_second(seconds)
+        .map(|timestamp| timestamp.strftime("%Y-%m-%d %H:%M:%S").to_string())
+        .unwrap_or_default()
+}
+
 impl StatefulWidget for CrateInfoTableWidget {
     type State = CrateInfo;
     fn render(self, area: Rect, buf: &mut Buffer, state: &mut Self::State) {
         let ci = self.crate_info.clone();
 
-        let created_at = ci
-            .crate_data
-            .created_at
-            .format("%Y-%m-%d %H:%M:%S")
-            .to_string();
-        let updated_at = ci
-            .crate_data
-            .updated_at
-            .format("%Y-%m-%d %H:%M:%S")
-            .to_string();
+        let created_at = format_timestamp(ci.crate_data.created_at.timestamp());
+        let updated_at = format_timestamp(ci.crate_data.updated_at.timestamp());
 
         let mut rows = [
             ["Name", &ci.crate_data.name],
@@ -141,5 +143,15 @@ impl StatefulWidget for CrateInfoTableWidget {
             state.crate_info.select(Some(0));
         }
         StatefulWidget::render(table_widget, area, buf, &mut state.crate_info);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn formats_timestamp_in_utc() {
+        assert_eq!(format_timestamp(1_417_459_625), "2014-12-01 18:47:05");
     }
 }
