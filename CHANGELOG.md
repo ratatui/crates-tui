@@ -7,6 +7,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.27](https://github.com/ratatui/crates-tui/compare/v0.1.26...v0.1.27) - 2026-12-28
+
+### Other
+
+- *(deps)* bump the cargo-dependencies group with 4 updates ([#190](https://github.com/ratatui/crates-tui/pull/190))
+- format crate dates with jiff ([#189](https://github.com/ratatui/crates-tui/pull/189))
+- *(deps)* bump the cargo-dependencies group across 1 directory with 9 updates ([#187](https://github.com/ratatui/crates-tui/pull/187))
+
 ## [0.1.26](https://github.com/ratatui/crates-tui/compare/v0.1.25...v0.1.26) - 2026-11-26
 
 ### Other
